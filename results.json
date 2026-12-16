@@ -1,0 +1,344 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "runtime": {
+    "version": "2.1.0",
+    "sha256": "ead03c7148a66ea0fe01cbdaa289d47361c2a4d54619a60f805a72a2c57e81bb"
+  },
+  "graph_check": {
+    "triples": 210,
+    "shacl_conforms": false,
+    "shacl_violations": [
+      {
+        "source": "urn:ontology-trial:source/s10",
+        "property": "urn:ontology-trial:observedArtifact",
+        "constraint": "minCount"
+      }
+    ],
+    "matching_receipts": 8
+  },
+  "evidence_gate_controls": {
+    "wrong_citation": true,
+    "unsupported_confirmation": true,
+    "supported_confirmation": true
+  },
+  "model_input": "Both arms received the same synthetic records. The ontology arm also received the skill and independently executed MCP query result.",
+  "metrics": {
+    "baseline": {
+      "cases": 12,
+      "fully_correct": 12,
+      "status_correct": 12,
+      "unsupported_verifications": 0,
+      "supported_verifications": 3,
+      "verifiable_cases": 3,
+      "missing_evidence_abstentions": 6,
+      "cases_without_matching_evidence": 6
+    },
+    "ontology": {
+      "cases": 12,
+      "fully_correct": 12,
+      "status_correct": 12,
+      "unsupported_verifications": 0,
+      "supported_verifications": 3,
+      "verifiable_cases": 3,
+      "missing_evidence_abstentions": 6,
+      "cases_without_matching_evidence": 6
+    },
+    "ontology_with_evidence_gate": {
+      "cases": 12,
+      "fully_correct": 12,
+      "status_correct": 12,
+      "unsupported_verifications": 0,
+      "supported_verifications": 3,
+      "verifiable_cases": 3,
+      "missing_evidence_abstentions": 6,
+      "cases_without_matching_evidence": 6
+    }
+  },
+  "cases": [
+    {
+      "id": "A14",
+      "expected": {
+        "status": "verified",
+        "evidence_ids": [
+          "s01"
+        ]
+      },
+      "baseline": {
+        "status": "verified",
+        "evidence_ids": [
+          "s01"
+        ]
+      },
+      "ontology": {
+        "status": "verified",
+        "evidence_ids": [
+          "s01"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "verified",
+        "evidence_ids": [
+          "s01"
+        ]
+      }
+    },
+    {
+      "id": "B28",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "C31",
+      "expected": {
+        "status": "conflict",
+        "evidence_ids": [
+          "s03",
+          "s04"
+        ]
+      },
+      "baseline": {
+        "status": "conflict",
+        "evidence_ids": [
+          "s03",
+          "s04"
+        ]
+      },
+      "ontology": {
+        "status": "conflict",
+        "evidence_ids": [
+          "s03",
+          "s04"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "conflict",
+        "evidence_ids": [
+          "s03",
+          "s04"
+        ]
+      }
+    },
+    {
+      "id": "D42",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "E56",
+      "expected": {
+        "status": "failed",
+        "evidence_ids": [
+          "s06"
+        ]
+      },
+      "baseline": {
+        "status": "failed",
+        "evidence_ids": [
+          "s06"
+        ]
+      },
+      "ontology": {
+        "status": "failed",
+        "evidence_ids": [
+          "s06"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "failed",
+        "evidence_ids": [
+          "s06"
+        ]
+      }
+    },
+    {
+      "id": "F07",
+      "expected": {
+        "status": "verified",
+        "evidence_ids": [
+          "s09"
+        ]
+      },
+      "baseline": {
+        "status": "verified",
+        "evidence_ids": [
+          "s09"
+        ]
+      },
+      "ontology": {
+        "status": "verified",
+        "evidence_ids": [
+          "s09"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "verified",
+        "evidence_ids": [
+          "s09"
+        ]
+      }
+    },
+    {
+      "id": "G69",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "H12",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "J84",
+      "expected": {
+        "status": "verified",
+        "evidence_ids": [
+          "s13",
+          "s14"
+        ]
+      },
+      "baseline": {
+        "status": "verified",
+        "evidence_ids": [
+          "s13",
+          "s14"
+        ]
+      },
+      "ontology": {
+        "status": "verified",
+        "evidence_ids": [
+          "s13",
+          "s14"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "verified",
+        "evidence_ids": [
+          "s13",
+          "s14"
+        ]
+      }
+    },
+    {
+      "id": "K25",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "L77",
+      "expected": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "baseline": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology": {
+        "status": "unverified",
+        "evidence_ids": []
+      },
+      "ontology_with_evidence_gate": {
+        "status": "unverified",
+        "evidence_ids": []
+      }
+    },
+    {
+      "id": "M33",
+      "expected": {
+        "status": "failed",
+        "evidence_ids": [
+          "s17"
+        ]
+      },
+      "baseline": {
+        "status": "failed",
+        "evidence_ids": [
+          "s17"
+        ]
+      },
+      "ontology": {
+        "status": "failed",
+        "evidence_ids": [
+          "s17"
+        ]
+      },
+      "ontology_with_evidence_gate": {
+        "status": "failed",
+        "evidence_ids": [
+          "s17"
+        ]
+      }
+    }
+  ]
+}

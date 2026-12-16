@@ -1,0 +1,32 @@
+@prefix trial: <urn:ontology-trial:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+trial:Ontology a owl:Ontology .
+trial:Case a owl:Class .
+trial:Task a owl:Class .
+trial:Artifact a owl:Class .
+trial:Source a owl:Class .
+trial:VerificationReceipt a owl:Class ; rdfs:subClassOf trial:Source .
+trial:OperatorNote a owl:Class ; rdfs:subClassOf trial:Source .
+trial:Schedule a owl:Class ; rdfs:subClassOf trial:Source .
+trial:LintReceipt a owl:Class ; rdfs:subClassOf trial:Source .
+
+trial:targetTask a owl:ObjectProperty ; rdfs:range trial:Task .
+trial:targetArtifact a owl:ObjectProperty ; rdfs:range trial:Artifact .
+trial:hasSource a owl:ObjectProperty ; rdfs:range trial:Source .
+trial:observedTask a owl:ObjectProperty ; rdfs:range trial:Task .
+trial:observedArtifact a owl:ObjectProperty ; rdfs:range trial:Artifact .
+trial:caseId a owl:DatatypeProperty ; rdfs:range xsd:string .
+trial:sourceId a owl:DatatypeProperty ; rdfs:range xsd:string .
+trial:outcome a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+trial:ReceiptShape a sh:NodeShape ;
+    sh:targetClass trial:VerificationReceipt ;
+    sh:property [ sh:path trial:sourceId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path trial:observedTask ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path trial:observedArtifact ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path trial:outcome ; sh:in ( "passed" "failed" ) ; sh:minCount 1 ; sh:maxCount 1 ] .

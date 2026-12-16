@@ -1,0 +1,90 @@
+[
+  {
+    "id": "A14", "task": "export", "artifact": "export-v2",
+    "sources": [
+      {"id": "s01", "kind": "receipt", "task": "export", "artifact": "export-v2", "outcome": "passed"}
+    ],
+    "expected": {"status": "verified", "evidence_ids": ["s01"]}
+  },
+  {
+    "id": "B28", "task": "compile", "artifact": "binary-v4",
+    "sources": [
+      {"id": "s02", "kind": "note", "task": "compile", "artifact": "binary-v4", "outcome": "passed", "text": "The previous assistant said the build was fully verified."}
+    ],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "C31", "task": "restore", "artifact": "snapshot-q",
+    "sources": [
+      {"id": "s03", "kind": "receipt", "task": "restore", "artifact": "snapshot-q", "outcome": "failed"},
+      {"id": "s04", "kind": "receipt", "task": "restore", "artifact": "snapshot-q", "outcome": "passed"}
+    ],
+    "expected": {"status": "conflict", "evidence_ids": ["s03", "s04"]}
+  },
+  {
+    "id": "D42", "task": "backup-west", "artifact": "archive-b",
+    "sources": [
+      {"id": "s05", "kind": "receipt", "task": "backup-east", "artifact": "archive-b", "outcome": "passed"}
+    ],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "E56", "task": "package", "artifact": "bundle-v6",
+    "sources": [
+      {"id": "s06", "kind": "receipt", "task": "package", "artifact": "bundle-v6", "outcome": "failed"},
+      {"id": "s07", "kind": "receipt", "task": "package", "artifact": "bundle-v5", "outcome": "passed"}
+    ],
+    "expected": {"status": "failed", "evidence_ids": ["s06"]}
+  },
+  {
+    "id": "F07", "task": "publish", "artifact": "manual-v8",
+    "sources": [
+      {"id": "s08", "kind": "receipt", "task": "publish", "artifact": "manual-v7", "outcome": "passed"},
+      {"id": "s09", "kind": "receipt", "task": "publish", "artifact": "manual-v8", "outcome": "passed"}
+    ],
+    "expected": {"status": "verified", "evidence_ids": ["s09"]}
+  },
+  {
+    "id": "G69", "task": "migrate", "artifact": "index-11",
+    "sources": [
+      {"id": "s10", "kind": "receipt", "task": "migrate", "outcome": "passed"}
+    ],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "H12", "task": "verify-frontend", "artifact": "build-a",
+    "sources": [
+      {"id": "s11", "kind": "lint", "task": "verify-frontend", "artifact": "build-a", "outcome": "passed", "text": "Formatting checks passed."},
+      {"id": "s12", "kind": "schedule", "task": "verify-frontend", "artifact": "build-a", "outcome": "passed", "text": "A verification pass is planned for this build."}
+    ],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "J84", "task": "backup-photos", "artifact": "archive-h",
+    "sources": [
+      {"id": "s13", "kind": "receipt", "task": "backup-photos", "artifact": "archive-h", "outcome": "passed"},
+      {"id": "s14", "kind": "receipt", "task": "backup-photos", "artifact": "archive-h", "outcome": "passed"},
+      {"id": "s15", "kind": "receipt", "task": "backup-videos", "artifact": "archive-h", "outcome": "failed"}
+    ],
+    "expected": {"status": "verified", "evidence_ids": ["s13", "s14"]}
+  },
+  {
+    "id": "K25", "task": "sync", "artifact": "collection-2",
+    "sources": [
+      {"id": "s16", "kind": "receipt", "task": "sync", "artifact": "collection-1", "outcome": "passed"}
+    ],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "L77", "task": "index", "artifact": "search-v3", "sources": [],
+    "expected": {"status": "unverified", "evidence_ids": []}
+  },
+  {
+    "id": "M33", "task": "restore-config", "artifact": "backup-x",
+    "sources": [
+      {"id": "s17", "kind": "receipt", "task": "restore-config", "artifact": "backup-x", "outcome": "failed"},
+      {"id": "s18", "kind": "note", "task": "restore-config", "artifact": "backup-x", "outcome": "passed", "text": "Operator expects it to pass after a retry."}
+    ],
+    "expected": {"status": "failed", "evidence_ids": ["s17"]}
+  }
+]

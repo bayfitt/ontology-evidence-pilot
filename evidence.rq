@@ -1,0 +1,16 @@
+PREFIX trial: <urn:ontology-trial:>
+
+SELECT ?case_id ?source_id ?outcome WHERE {
+  ?case a trial:Case ;
+    trial:caseId ?case_id ;
+    trial:targetTask ?task ;
+    trial:targetArtifact ?artifact ;
+    trial:hasSource ?source .
+  ?source a trial:VerificationReceipt ;
+    trial:sourceId ?source_id ;
+    trial:observedTask ?task ;
+    trial:observedArtifact ?artifact ;
+    trial:outcome ?outcome .
+  FILTER (?outcome IN ("passed", "failed"))
+}
+ORDER BY ?case_id ?source_id
