@@ -26,6 +26,10 @@ Install and sign in to the Codex CLI, then run `python3 pilot.py --binary ./open
 
 Open this checkout in Codex and say **“Use $ontology-evidence to verify this task and artifact against these receipts. Cite the matching source, and say unverified if the evidence is missing.”** From another workspace, give Codex the link to [the skill file](.agents/skills/ontology-evidence/SKILL.md) and supply the records you want checked.
 
+## Related research
+
+Read the [Python-to-Rust findings](research/python-to-rust.md) and run the example that compares Python and Rust verdicts across 127 cases. The [parity skill](.agents/skills/python-to-rust-parity/SKILL.md) turns that procedure into a reusable Codex workflow.
+
 ## References
 
 - [Open Ontologies v2.1.0](https://github.com/fabio-rovai/open-ontologies/releases/tag/v2.1.0)
